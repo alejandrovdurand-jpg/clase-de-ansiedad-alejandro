@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trastornos de Ansiedad — TCC Interactivo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <style>
+    /* ══════════════════════════════════════════
+       VARIABLES
+    ══════════════════════════════════════════ */
+    :root {
+      --serif:'DM Serif Display',Georgia,serif;
+      --sans:'DM Sans',system-ui,sans-serif;
+      --blue:#4fc3f7; --green:#6fcf97; --gold:#f6c842;
+      --red:#fc8181; --amber:#f6ad55; --violet:#b794f4;
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--sans);background:#080e1e;color:#fff;overflow-x:hidden;}
+
+    /* ══════════════════════════════════════════
+       PROGRESS BAR
+    ══════════════════════════════════════════ */
+    #progress-bar{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,var(--blue),var(--green));z-index:10000;transition:width .1s linear;}
+
+    /* ══════════════════════════════════════════
+       SLIDES
+    ══════════════════════════════════════════ */
+    .slide{
+      min-height:100vh;
+      display:flex;flex-direction:column;
+      justify-content:center;align-items:center;
+      padding:70px 7%;
+      position:relative;overflow:hidden;
+    }
+    .inner{width:100%;max-width:960px;position:relative;z-index:2;}
+
+    /* ══════════════════════════════════════════
+       TYPOGRAPHY
+    ══════════════════════════════════════════ */
+    .t-display{font-family:var(--serif);font-size:clamp(2.8rem,5vw,4.5rem);line-height:1.1;letter-spacing:-.02em;}
+    .t-heading{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.2;margin-bottom:16px;}
+    .t-sub{font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.7rem);line-height:1.35;}
+    .t-label{font-size:.68rem;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;opacity:.5;display:block;margin-bottom:8px;}
+    p{font-size:.9rem;line-height:1.72;}
+    li{font-size:.86rem;line-height:1.7;}
+    strong{font-weight:500;}
+
+    /* ══════════════════════════════════════════
+       FIXED CHROME
+    ══════════════════════════════════════════ */
+    #author{position:fixed;bottom:18px;left:26px;z-index:9999;font-size:.7rem;color:rgba(255,255,255,.34);border-left:1.5px solid rgba(255,255,255,.15);padding-left:9px;line-height:1.55;pointer-events:none;}
+    #counter{position:fixed;bottom:18px;right:52px;z-index:9999;font-size:.64rem;color:rgba(255,255,255,.24);letter-spacing:1px;}
+    #dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:9999;display:flex;flex-direction:column;gap:6px;}
+    .dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:all .32s cubic-bezier(.4,0,.2,1);}
+    .dot.on{background:#fff;transform:scale(1.7);}
+
+    /* ══════════════════════════════════════════
+       GLASS CARDS
+    ══════════════════════════════════════════ */
+    .g{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px 18px;}
+    .g-light{background:#fff;border-radius:12px;padding:16px 18px;border:1px solid #e2e8f0;color:#1a2f4a;}
+    .orb{position:absolute;border-radius:50%;pointer-events:none;}
+
+    /* ══════════════════════════════════════════
+       GRIDS
+    ══════════════════════════════════════════ */
+    .r2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .r3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+    @media(max-width:768px){.r2,.r3{grid-template-columns:1fr;}}
+
+    /* ══════════════════════════════════════════
+       TABLES
+    ══════════════════════════════════════════ */
+    .tbl{width:100%;border-collapse:collapse;font-size:.8rem;}
+    .tbl th{padding:9px 12px;text-align:left;font-weight:500;font-size:.72rem;}
+    .tbl td{padding:8px 12px;}
+    .tbl.dk th{background:rgba(255,255,255,.1);color:rgba(255,255,255,.78);}
+    .tbl.dk td{border-bottom:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.75);}
+    .tbl.lt th{background:#1a2f4a;color:white;}
+    .tbl.lt td{border-bottom:1px solid #e2e8f0;color:#2d3748;}
+    .tbl.lt tr:nth-child(even) td{background:#f8fafc;}
+
+    /* ══════════════════════════════════════════
+       DETAILS / SUMMARY — DARK
+    ══════════════════════════════════════════ */
+    details.dd{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;margin-bottom:10px;overflow:hidden;transition:background .2s;}
+    details.dd summary{padding:12px 16px;cursor:pointer;font-weight:500;font-size:.88rem;list-style:none;display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.88);user-select:none;}
+    details.dd summary:hover{background:rgba(255,255,255,.04);}
+    details.dd summary::-webkit-details-marker{display:none;}
+    details.dd summary::after{content:'＋';font-size:1rem;opacity:.55;transition:transform .3s;flex-shrink:0;}
+    details.dd[open] summary::after{transform:rotate(45deg);}
+    details.dd .dc{padding:12px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:.84rem;color:rgba(255,255,255,.75);line-height:1.7;}
+
+    /* DETAILS / SUMMARY — LIGHT */
+    details.dl{background:#fff;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:10px;overflow:hidden;}
+    details.dl summary{padding:12px 16px;cursor:pointer;font-weight:500;font-size:.88rem;list-style:none;display:flex;justify-content:space-between;align-items:center;color:#1a2f4a;user-select:none;}
+    details.dl summary:hover{background:#f8fafc;}
+    details.dl summary::-webkit-details-marker{display:none;}
+    details.dl summary::after{content:'＋';font-size:1rem;opacity:.45;transition:transform .3s;}
+    details.dl[open] summary::after{transform:rotate(45deg);}
+    details.dl .dc{padding:12px 16px;border-top:1px solid #e2e8f0;font-size:.84rem;color:#4a5568;line-height:1.7;}
+
+    /* ══════════════════════════════════════════
+       DISORDER CARDS (click-reveal)
+    ══════════════════════════════════════════ */
+    .dc-card{background:#fff;border-radius:10px;padding:14px 16px;border-left:4px solid;cursor:pointer;overflow:hidden;}
+    .dc-card h3{font-family:var(--sans);font-size:.88rem;font-weight:600;margin-bottom:0;display:flex;justify-content:space-between;align-items:center;color:inherit;}
+    .dc-card h3 span.arrow{font-size:.7rem;transition:transform .3s;flex-shrink:0;margin-left:8px;}
+    .dc-body{font-size:.76rem;color:#4a5568;line-height:1.52;max-height:0;overflow:hidden;transition:max-height .4s ease,padding-top .3s;}
+    .dc-card.open .dc-body{max-height:160px;padding-top:8px;}
+    .dc-card.open h3 .arrow{transform:rotate(90deg);}
+
+    /* ══════════════════════════════════════════
+       REINFORCEMENT GRID
+    ══════════════════════════════════════════ */
+    .rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .rp-cell{border-radius:12px;padding:20px;border:1.5px solid;text-align:center;}
+    .rp-cell h4{font-family:var(--sans);font-size:.88rem;font-weight:600;margin-bottom:8px;}
+    .rp-cell p{font-size:.78rem;line-height:1.55;}
+    .rp-gp{background:rgba(111,207,151,.09);border-color:rgba(111,207,151,.3);}
+    .rp-gp h4{color:#6fcf97;}
+    .rp-pp{background:rgba(252,129,129,.09);border-color:rgba(252,129,129,.3);}
+    .rp-pp h4{color:#fc8181;}
+    .rp-np{background:rgba(252,129,129,.09);border-color:rgba(252,129,129,.3);}
+    .rp-np h4{color:#fc8181;}
+    .rp-gn{background:rgba(246,200,66,.12);border:2.5px solid rgba(246,200,66,.65);}
+    .rp-gn h4{color:var(--gold);font-size:1rem;}
+    @keyframes pulse-gold{0%,100%{box-shadow:0 0 0 0 rgba(246,200,66,.4);}50%{box-shadow:0 0 0 10px rgba(246,200,66,0);}}
+    .rp-gn{animation:pulse-gold 2.8s infinite;}
+
+    /* ══════════════════════════════════════════
+       EQUATION BOX
+    ══════════════════════════════════════════ */
+    .eq-box{background:rgba(255,255,255,.04);border:1.5px dashed rgba(255,255,255,.25);border-radius:14px;padding:28px;text-align:center;max-width:480px;margin:20px auto;}
+    .eq-n{font-size:.95rem;font-weight:500;padding-bottom:10px;border-bottom:1.5px solid rgba(255,255,255,.3);color:var(--red);}
+    .eq-d{font-size:.95rem;font-weight:500;padding-top:10px;color:var(--blue);}
+    .eq-r{font-family:var(--serif);font-size:1.35rem;margin-top:14px;color:var(--gold);}
+
+    /* ══════════════════════════════════════════
+       SLIDE BACKGROUNDS
+    ══════════════════════════════════════════ */
+    .bg1{background:linear-gradient(148deg,#060b16 0%,#0c1830 100%);}
+    .bg2{background:linear-gradient(148deg,#0a1828 0%,#132038 100%);}
+    .bg3{background:linear-gradient(148deg,#f2f5f9 0%,#e2ecf5 100%);color:#1a2f4a;}
+    .bg4{background:linear-gradient(148deg,#030610 0%,#06091a 100%);}
+    .bg5{background:linear-gradient(148deg,#160305 0%,#260810 100%);}
+    .bg6{background:linear-gradient(148deg,#110e04 0%,#1e1808 100%);}
+    .bg7{background:linear-gradient(148deg,#061310 0%,#0d2016 100%);}
+    .bg8{background:#f5f8fc;color:#1a2f4a;}
+    .bg9{background:linear-gradient(148deg,#080f1e 0%,#0e1830 100%);}
+    .bg10{background:linear-gradient(148deg,#0b1626 0%,#142238 100%);}
+    .bg11{background:linear-gradient(148deg,#eef2f8 0%,#e0eaf5 100%);color:#1a2f4a;}
+    .bg12{background:linear-gradient(148deg,#0c0820 0%,#160e30 100%);}
+    .bg13{background:#f8fafc;color:#1a2f4a;}
+    .bg14{background:linear-gradient(148deg,#0c1108 0%,#141a0c 100%);}
+    .bg15{background:linear-gradient(148deg,#070e1e 0%,#0e1a30 100%);}
+    .bg16{background:linear-gradient(148deg,#080e1e 0%,#101c34 100%);}
+    .bg17{background:linear-gradient(148deg,#0b1626 0%,#142236 100%);}
+    .bg18{background:linear-gradient(148deg,#061420 0%,#0d1e30 100%);}
+
+    /* ══════════════════════════════════════════
+       HERO IMAGE OVERLAY
+    ══════════════════════════════════════════ */
+    .hero-img{
+      position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;
+    }
+    .hero-overlay{
+      position:absolute;inset:0;z-index:1;
+    }
+
+    /* ══════════════════════════════════════════
+       IMAGE TILES
+    ══════════════════════════════════════════ */
+    .img-tile{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 48px rgba(0,0,0,.55);object-fit:cover;}
+    .img-tile-lt{width:100%;border-radius:12px;border:1px solid #e2e8f0;box-shadow:0 8px 24px rgba(0,0,0,.1);object-fit:cover;}
+
+    /* ══════════════════════════════════════════
+       SVG BODY
+    ══════════════════════════════════════════ */
+    .body-svg-wrap{text-align:center;padding:8px 0;}
+
+    /* ══════════════════════════════════════════
+       DIÁTESIS VISUAL
+    ══════════════════════════════════════════ */
+    .cup-wrap{text-align:center;margin:20px 0;}
+    .cup{display:inline-block;position:relative;width:120px;}
+  </style>
+</head>
+<body>
+
+<!-- ── CHROME ─────────────────────────────── -->
+<div id="progress-bar"></div>
+<div id="author">Mtro. Cesar Alejandro<br>Villanueva Durand</div>
+<div id="counter">01 / 18</div>
+<nav id="dots"></nav>
+
+<!-- ═══════════════════════════════════════════
+     S1 — REFLEXIÓN INICIAL
+     ═══════════════════════════════════════════ -->
+<section class="slide bg1" id="s1" data-i="0" style="text-align:center;">
+  <div class="hero-img" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1600&auto=format&fit=crop');opacity:.18;"></div>
+  <div class="hero-overlay" style="background:linear-gradient(to bottom,rgba(6,11,22,.5),rgba(6,11,22,.9));"></div>
+  <div class="inner" style="display:flex;flex-direction:column;align-items:center;gap:24px;">
+    <div id="s1a">
+      <span class="t-label" style="color:rgba(79,195,247,.8);text-align:center;">Terapia Cognitivo-Conductual · Sesión 1</span>
+      <div style="width:34px;height:1.5px;background:var(--blue);margin:10px auto 0;"></div>
+    </div>
+    <div id="s1b">
+      <h1 class="t-display" style="text-align:center;">Reflexión<br>Inicial</h1>
+    </div>
+    <div id="s1c" class="g" style="max-width:600px;border-left:2.5px solid var(--blue);text-align:left;">
+      <p style="font-size:1rem;color:rgba(255,255,255,.84);line-height:1.8;font-style:italic;">
+        "Antes de comenzar, recuerda un momento reciente en el que sentiste miedo o ansiedad.
+        <br><br>
+        <span style="color:var(--blue);">¿Cómo reaccionó tu cuerpo y qué pasó por tu mente?</span>"
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S2 — DEFINICIÓN Y SÍNTOMAS (INTERACTIVA)
+     ═══════════════════════════════════════════ -->
+<section class="slide bg2" id="s2" data-i="1">
+  <div class="inner" style="display:grid;grid-template-columns:1fr 1.3fr;gap:28px;align-items:start;">
+    <div id="s2a">
+      <span class="t-label">Módulo 1</span>
+      <h2 class="t-heading">Definición y<br>Síntomas</h2>
+      <img src="https://images.unsplash.com/photo-1541199249251-f713e6145474?q=80&w=700&auto=format&fit=crop"
+           alt="Persona con ansiedad" class="img-tile" style="height:200px;"
+           onerror="this.style.display='none'">
+      <p style="color:rgba(255,255,255,.6);font-size:.8rem;margin-top:10px;">Haz clic en cada sección para explorar el contenido.</p>
+    </div>
+    <div id="s2b">
+      <details class="dd">
+        <summary>¿Qué son los Trastornos de Ansiedad?</summary>
+        <div class="dc">Grupo de condiciones caracterizadas por <strong style="color:white;">ansiedad excesiva, persistente y desadaptativa</strong> que interfieren significativamente con el funcionamiento diario, superando la capacidad del individuo para regular sus respuestas ante amenazas percibidas —reales o imaginarias.</div>
+      </details>
+      <details class="dd">
+        <summary style="color:var(--red);">🔴 Síntomas Fisiológicos</summary>
+        <div class="dc"><ul style="padding-left:16px;"><li>Palpitaciones / Dolor en el pecho</li><li>Dificultad para respirar / Ahogo</li><li>Mareos / Náusea</li><li>Temblor / Entumecimiento</li><li>Debilidad / Tensión muscular</li><li>Sudoración / Boca seca</li></ul></div>
+      </details>
+      <details class="dd">
+        <summary style="color:var(--blue);">🔵 Síntomas Cognitivos</summary>
+        <div class="dc"><ul style="padding-left:16px;"><li>Miedo a perder el control, morir o volverse loco</li><li>Miedo a evaluación negativa</li><li>Pensamientos y recuerdos atemorizantes</li><li>Desrealización / Confusión</li><li>Hipervigilancia a amenazas</li><li>Atención estrecha / Mala memoria</li></ul></div>
+      </details>
+      <details class="dd">
+        <summary style="color:var(--violet);">🟣 Síntomas Afectivos</summary>
+        <div class="dc"><ul style="padding-left:16px;"><li>Ansiedad pura / Tensión</li><li>Nerviosismo / Impaciencia</li><li>Miedo intenso / Aterrado</li><li>Pavor</li></ul></div>
+      </details>
+      <details class="dd">
+        <summary style="color:var(--amber);">🟠 Síntomas Conductuales</summary>
+        <div class="dc"><ul style="padding-left:16px;"><li>Evitación situacional</li><li>Conductas de seguridad y reafirmación</li><li>Agitación / "Congelarse"</li><li>Dificultad para hablar</li></ul></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S3 — CLASIFICACIÓN (HOVER/CLICK)
+     ═══════════════════════════════════════════ -->
+<section class="slide bg3" id="s3" data-i="2">
+  <div class="inner">
+    <span id="s3a" class="t-label" style="color:#718096;">Módulo 2 — Clic para ver descripción</span>
+    <h2 id="s3b" class="t-heading">Clasificación de los Trastornos</h2>
+    <div id="s3c" class="r3">
+      <div class="dc-card" style="border-color:#2e86c1;">
+        <h3 style="color:#2e86c1;">Fobia Específica <span class="arrow">▸</span></h3>
+        <div class="dc-body">Miedo intenso, irracional y desproporcionado ante objetos o situaciones concretas. El paciente reconoce que el miedo es excesivo pero no puede controlarlo. Provoca evitación inmediata.</div>
+      </div>
+      <div class="dc-card" style="border-color:#c53030;">
+        <h3 style="color:#c53030;">Trastorno de Pánico <span class="arrow">▸</span></h3>
+        <div class="dc-body">Episodios súbitos de miedo intenso con síntomas físicos graves (palpitaciones, ahogo, sensación de muerte). El miedo al próximo ataque genera cambios conductuales significativos.</div>
+      </div>
+      <div class="dc-card" style="border-color:#d69e2e;">
+        <h3 style="color:#d69e2e;">Ansiedad Social <span class="arrow">▸</span></h3>
+        <div class="dc-body">Miedo persistente a ser observado, juzgado o humillado en situaciones sociales o de desempeño. La exposición causa ansiedad intensa que puede llegar al pánico.</div>
+      </div>
+      <div class="dc-card" style="border-color:#276749;">
+        <h3 style="color:#276749;">Ansiedad Generalizada <span class="arrow">▸</span></h3>
+        <div class="dc-body">Preocupación crónica, excesiva e incontrolable sobre múltiples temas de la vida cotidiana. Presente la mayoría de días por al menos 6 meses. Alta fatiga y dificultad para concentrarse.</div>
+      </div>
+      <div class="dc-card" style="border-color:#6b46c1;">
+        <h3 style="color:#6b46c1;">TEPT <span class="arrow">▸</span></h3>
+        <div class="dc-body">Flashbacks, pesadillas y evitación persistente tras la exposición a un evento traumático severo. Alta comorbilidad con depresión mayor y abuso de sustancias.</div>
+      </div>
+      <div class="dc-card" style="border-color:#2c5282;">
+        <h3 style="color:#2c5282;">TOC <span class="arrow">▸</span></h3>
+        <div class="dc-body">Pensamientos intrusivos (obsesiones) aliviados temporalmente mediante actos repetitivos (compulsiones). El paciente reconoce lo irracional pero siente compulsión irresistible.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S4 — PREGUNTA INTEGRADORA
+     ═══════════════════════════════════════════ -->
+<section class="slide bg4" id="s4" data-i="3" style="text-align:center;">
+  <div class="orb" style="width:500px;height:500px;background:#fff;right:-160px;top:50%;transform:translateY(-50%);opacity:.012;"></div>
+  <div class="inner" style="display:flex;flex-direction:column;align-items:center;gap:24px;">
+    <div id="s4a" style="width:34px;height:1px;background:rgba(255,255,255,.18);"></div>
+    <h2 id="s4b" class="t-heading" style="font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,3rem);max-width:700px;color:rgba(255,255,255,.9);text-align:center;">
+      "¿Quién ha sentido que el <em style="color:var(--red);">miedo</em> y la <em style="color:var(--amber);">ansiedad</em> se parecen?"
+    </h2>
+    <p id="s4c" style="color:rgba(255,255,255,.52);max-width:560px;font-size:.96rem;line-height:1.75;">
+      En el lenguaje cotidiano usamos ambos términos de forma intercambiable, pero clínicamente representan procesos neurológicos y temporales completamente distintos. Comprender la diferencia es el fundamento del tratamiento.
+    </p>
+    <div id="s4d" style="width:34px;height:1px;background:rgba(255,255,255,.18);"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S5 — MIEDO
+     ═══════════════════════════════════════════ -->
+<section class="slide bg5" id="s5" data-i="4">
+  <div class="inner" style="display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;">
+    <div id="s5a">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800&auto=format&fit=crop"
+           alt="Perro amenazante" class="img-tile" style="height:260px;"
+           onerror="this.style.display='none'">
+    </div>
+    <div id="s5b">
+      <span class="t-label">Módulo 3 — Diferenciación</span>
+      <h2 class="t-heading" style="color:var(--red);">Miedo</h2>
+      <div class="g" style="border-top:3px solid var(--red);background:rgba(252,129,129,.06);margin-bottom:14px;">
+        <p style="color:rgba(255,255,255,.82);">Estado neurofisiológico <strong>automático</strong> orientado al <strong style="color:var(--red);">presente</strong> ante un peligro inminente y objetivamente detectable.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border-left:2.5px solid var(--red);padding:12px 14px;border-radius:6px;">
+        <p style="font-size:.8rem;color:rgba(255,255,255,.6);"><em>Ejemplo clínico:</em> Un paciente con fobia a los perros que se paraliza al ver un canino suelto en el parque. La amenaza es <strong style="color:white;">real, presente e inminente</strong>. La respuesta es proporcional al estímulo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S6 — ANSIEDAD
+     ═══════════════════════════════════════════ -->
+<section class="slide bg6" id="s6" data-i="5">
+  <div class="inner" style="display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;">
+    <div id="s6a">
+      <span class="t-label">Módulo 3 — Diferenciación</span>
+      <h2 class="t-heading" style="color:var(--amber);">Ansiedad</h2>
+      <div class="g" style="border-top:3px solid var(--amber);background:rgba(246,173,85,.06);margin-bottom:14px;">
+        <p style="color:rgba(255,255,255,.82);">Respuesta ante la <strong>anticipación</strong> de eventos <strong style="color:var(--amber);">futuros</strong> impredecibles e incontrolables. La amenaza es una proyección mental, no un hecho presente.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border-left:2.5px solid var(--amber);padding:12px 14px;border-radius:6px;">
+        <p style="font-size:.8rem;color:rgba(255,255,255,.6);"><em>Ejemplo clínico:</em> Un paciente que, sin estar en el trabajo, sufre taquicardia al pensar: "¿Y si mi jefe me despide mañana por el error de hoy?" La amenaza <strong style="color:white;">no existe</strong>, es una proyección catastrófica al futuro.</p>
+      </div>
+    </div>
+    <div id="s6b">
+      <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=800&auto=format&fit=crop"
+           alt="Persona preocupada frente a escritorio" class="img-tile" style="height:260px;"
+           onerror="this.style.display='none'">
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S7 — ANALOGÍA DE LA JUNGLA
+     ═══════════════════════════════════════════ -->
+<section class="slide bg7" id="s7" data-i="6">
+  <div class="orb" style="width:300px;height:300px;background:var(--green);right:-60px;bottom:-60px;opacity:.03;"></div>
+  <div class="inner" style="display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:center;">
+    <div id="s7a">
+      <img src="https://images.unsplash.com/photo-1615824996195-f780bba7cfab?q=80&w=900&auto=format&fit=crop"
+           alt="Tigre en la selva" class="img-tile"
+           onerror="this.style.background='#1a2f1a';this.style.height='240px';this.alt='[Imagen tigre]'">
+    </div>
+    <div id="s7b">
+      <span class="t-label">Psicoeducación — Analogía</span>
+      <h2 class="t-heading" style="color:#a7f3c0;">La Analogía<br>de la Jungla</h2>
+      <p style="color:rgba(255,255,255,.75);margin-bottom:14px;">Imagina que caminas por una selva y escuchas un crujido. Si decides ser "valiente" y esperar, podrías ser la cena de un tigre. Si decides correr, tu cuerpo habrá gastado energía en falso, pero estarás vivo.</p>
+      <div class="g" style="border-left:3px solid var(--green);background:rgba(111,207,151,.07);">
+        <p style="color:rgba(255,255,255,.9);"><strong style="color:var(--green);">La ansiedad es ese mecanismo de "correr antes de mirar":</strong> una respuesta diseñada para la selva prehistórica que hoy vive en tu oficina, en tu escuela y en tu casa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S8 — ANSIEDAD EN EL CUERPO
+     ═══════════════════════════════════════════ -->
+<section class="slide bg8" id="s8" data-i="7">
+  <div class="inner" style="display:grid;grid-template-columns:1fr 1.7fr;gap:28px;align-items:start;">
+    <div id="s8a">
+      <span class="t-label" style="color:#718096;">Psicoeducación</span>
+      <h2 class="t-heading">Ansiedad<br>en el Cuerpo</h2>
+      <!-- SVG Body -->
+      <div class="body-svg-wrap">
+        <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg" style="width:100px;display:inline-block;">
+          <circle cx="50" cy="17" r="13" fill="none" stroke="#1a2f4a" stroke-width="2.5"/>
+          <rect x="32" y="31" width="36" height="52" rx="6" fill="none" stroke="#1a2f4a" stroke-width="2.5"/>
+          <line x1="32" y1="40" x2="10" y2="72" stroke="#1a2f4a" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="68" y1="40" x2="90" y2="72" stroke="#1a2f4a" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="40" y1="83" x2="32" y2="130" stroke="#1a2f4a" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="60" y1="83" x2="68" y2="130" stroke="#1a2f4a" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Heartbeat -->
+          <path d="M35 52 L39 47 L43 57 L47 44 L51 59 L55 47 L59 52 L65 52" fill="none" stroke="#c53030" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+          <!-- Breathing arrows -->
+          <text x="20" y="45" font-size="5" fill="#2980b9" opacity=".8">↑↓</text>
+          <!-- Sweat -->
+          <text x="68" y="35" font-size="6" fill="#2980b9" opacity=".7">💧</text>
+        </svg>
+      </div>
+      <div class="g-light" style="border-left:3px solid #276749;margin-top:10px;">
+        <span class="t-label" style="color:#276749;margin-bottom:5px;">Normalizando</span>
+        <p style="font-size:.8rem;color:#2d3748;margin-bottom:9px;">Tus síntomas son herramientas de supervivencia mal encendidas:</p>
+        <ul style="list-style:none;padding:0;">
+          <li style="font-size:.77rem;color:#4a5568;padding:4px 0;border-bottom:1px solid #e2e8f0;"><strong style="color:#1a2f4a;">Taquicardia:</strong> Mover sangre a los músculos.</li>
+          <li style="font-size:.77rem;color:#4a5568;padding:4px 0;border-bottom:1px solid #e2e8f0;"><strong style="color:#1a2f4a;">Hiperventilación:</strong> Más oxígeno para correr/luchar.</li>
+          <li style="font-size:.77rem;color:#4a5568;padding:4px 0;"><strong style="color:#1a2f4a;">Sudoración:</strong> Enfriar el cuerpo ante el esfuerzo.</li>
+        </ul>
+      </div>
+    </div>
+    <div id="s8b">
+      <div class="g-light" style="margin-bottom:14px;">
+        <span class="t-label" style="color:#c05621;margin-bottom:5px;">Ansiedad Funcional vs. Disfuncional</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+          <div style="background:#f0fff4;border-radius:10px;padding:12px;border:1.5px solid #c6f6d5;">
+            <p style="font-size:.78rem;font-weight:600;color:#276749;margin-bottom:5px;">✦ Funcional (Adaptativa)</p>
+            <p style="font-size:.76rem;color:#2f855a;">Te ayuda a prepararte y mantenerte alerta. <strong>Te moviliza.</strong></p>
+          </div>
+          <div style="background:#fff5f5;border-radius:10px;padding:12px;border:1.5px solid #fed7d7;">
+            <p style="font-size:.78rem;font-weight:600;color:#742a2a;margin-bottom:5px;">⚠ Disfuncional (Patológica)</p>
+            <p style="font-size:.76rem;color:#c53030;">La "alarma rota". Se dispara sin peligro. <strong>Te deteriora.</strong></p>
+          </div>
+        </div>
+      </div>
+      <div class="g-light" style="border-top:3px solid #2b6cb0;">
+        <span class="t-label" style="color:#2b6cb0;margin-bottom:6px;">Mapa Clínico de Trastornos</span>
+        <table class="tbl lt" style="font-size:.76rem;">
+          <thead><tr><th>Trastorno</th><th>Estímulo</th><th>Miedo Central</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pánico</strong></td><td>Sensaciones físicas</td><td>Morir / perder control</td></tr>
+            <tr><td><strong>TAG</strong></td><td>Preocupaciones futuras</td><td>No poder lidiar con catástrofes</td></tr>
+            <tr><td><strong>Ansiedad Social</strong></td><td>Escrutinio social</td><td>Humillación / burlas</td></tr>
+            <tr><td><strong>TOC</strong></td><td>Pensamientos intrusivos</td><td>Perder control del pensamiento</td></tr>
+            <tr><td><strong>TEPT</strong></td><td>Recordatorios del trauma</td><td>Que se repita / vulnerabilidad</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S9 — DUDAS COMUNES (INTERACTIVA)
+     ═══════════════════════════════════════════ -->
+<section class="slide bg9" id="s9" data-i="8">
+  <div class="inner">
+    <span id="s9a" class="t-label">Módulo 3 — Psicoeducación</span>
+    <h2 id="s9b" class="t-heading">Dudas Comunes del Paciente</h2>
+    <p id="s9c" style="color:rgba(255,255,255,.55);margin-bottom:18px;font-size:.86rem;">Es normal que los pacientes lleguen con dudas y creencias erróneas sobre su ansiedad. Haz clic para explorar cada pregunta.</p>
+    <div id="s9d">
+      <details class="dd">
+        <summary>¿Es peligrosa la ansiedad?</summary>
+        <div class="dc"><strong style="color:var(--green);">No.</strong> La ansiedad es una respuesta natural y evolutiva del sistema nervioso simpático. En sí misma no representa un peligro para la vida. Lo que puede ser problemático es el ciclo de evitación que genera.</div>
+      </details>
+      <details class="dd">
+        <summary>¿Si es una respuesta "buena", por qué me causa problemas?</summary>
+        <div class="dc">Porque tu <strong style="color:white;">alarma está descalibrada</strong>. Imagina un detector de humo que suena cada vez que prendes la estufa. El detector no está roto en su función, sino en su sensibilidad. Tu sistema nervioso se dispara ante "humo imaginario" de situaciones no peligrosas.</div>
+      </details>
+      <details class="dd">
+        <summary>¿Me puedo morir o desmayar de ansiedad?</summary>
+        <div class="dc"><strong style="color:var(--green);">No es posible.</strong> En un ataque de pánico o ansiedad intensa, tu sistema nervioso <em>sube</em> la presión arterial y la frecuencia cardíaca (respuesta de huida/lucha). El desmayo ocurre cuando la presión <em>baja</em> abruptamente. Son procesos opuestos. Nadie ha muerto de ansiedad.</div>
+      </details>
+      <details class="dd">
+        <summary>¿Por qué siento mareo / hormigueo / sensación de irrealidad?</summary>
+        <div class="dc">Cada síntoma tiene una <strong style="color:white;">función de supervivencia</strong>: el mareo y la sensación de irrealidad ocurren por la hiperventilación (exhalas demasiado CO₂), que altera el balance del pH en sangre. El hormigueo en manos y pies es la sangre redirigida a grupos musculares grandes para la acción. Tu cuerpo intenta "prepararte".</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S10 — CONDICIONAMIENTO CLÁSICO: PAVLOV
+     ═══════════════════════════════════════════ -->
+<section class="slide bg10" id="s10" data-i="9">
+  <div class="inner" style="display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start;">
+    <div id="s10a">
+      <span class="t-label">Módulo 4 — Conductual</span>
+      <h2 class="t-heading">Condicionamiento<br>Clásico</h2>
+      <p style="font-family:var(--serif);font-size:.88rem;color:rgba(255,255,255,.4);font-style:italic;margin-bottom:12px;">Ivan P. Pavlov (1849–1936)</p>
+      <div class="g" style="margin-bottom:11px;">
+        <p style="font-size:.83rem;color:rgba(255,255,255,.82);">Los miedos no son innatos; son <strong style="color:white;">aprendizajes asociativos</strong>. La amígdala crea correlatos cerebrales que vinculan estímulos neutros con respuestas emocionales de miedo.</p>
+      </div>
+      <!-- Images row -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div>
+          <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=400&auto=format&fit=crop"
+               alt="Perro de Pavlov" class="img-tile" style="height:90px;"
+               onerror="this.style.display='none'">
+          <p style="font-size:.68rem;color:rgba(255,255,255,.4);text-align:center;margin-top:4px;">Campana → Perro</p>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?q=80&w=400&auto=format&fit=crop"
+               alt="Rata experimento" class="img-tile" style="height:90px;"
+               onerror="this.style.display='none'">
+          <p style="font-size:.68rem;color:rgba(255,255,255,.4);text-align:center;margin-top:4px;">Watson / Pequeño Albert</p>
+        </div>
+      </div>
+      <div class="g" style="font-size:.77rem;color:rgba(255,255,255,.65);">
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;gap:9px;"><span style="color:var(--red);font-weight:600;min-width:22px;font-size:.7rem;">EI</span><span>Shock / Ataque → Miedo (RI)</span></div>
+          <div style="display:flex;gap:9px;"><span style="color:var(--blue);font-weight:600;min-width:22px;font-size:.7rem;">EN</span><span>Sonido / Luz / Olor</span></div>
+          <div style="display:flex;gap:9px;"><span style="color:var(--green);font-weight:600;min-width:22px;font-size:.7rem;">EC</span><span>Sonido / Luz / Olor → Miedo (RC)</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="s10b">
+      <div class="g" style="margin-bottom:11px;">
+        <p style="font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--amber);margin-bottom:8px;font-weight:500;">Generalización</p>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.75);">El miedo no se queda solo en el estímulo original: se expande a cualquier cosa que se <em>parezca</em> a él. Un veterano que aprendió a temer el sonido de disparos, también teme fuegos artificiales, portazos y el trueno. La amígdala genera "círculos de miedo" cada vez más amplios.</p>
+      </div>
+      <div class="g" style="margin-bottom:11px;">
+        <p style="font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:8px;font-weight:500;">Aprendizaje en Un Solo Ensayo</p>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.75);">Normalmente el condicionamiento requiere repeticiones. Pero si el EI es suficientemente intenso o amenazante para la vida, la asociación se crea <strong style="color:white;">en una sola exposición</strong>. Esto explica por qué el TEPT puede surgir de un único evento traumático.</p>
+      </div>
+      <div class="g" style="background:rgba(111,207,151,.07);border-color:rgba(111,207,151,.2);">
+        <p style="font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--green);margin-bottom:8px;font-weight:500;">Extinción → Base de la TCC</p>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.75);">La extinción ocurre cuando se presenta el EC <em>sin</em> el EI repetidamente. El cerebro aprende que el estímulo ya no predice peligro. La <strong style="color:white;">Exposición Sistemática</strong> en TCC es la aplicación clínica directa de este principio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S11 — CASO JANET (hidden answer)
+     ═══════════════════════════════════════════ -->
+<section class="slide bg11" id="s11" data-i="10">
+  <div class="inner">
+    <span id="s11a" class="t-label" style="color:#718096;">Módulo 4 — Ejercicio aplicado</span>
+    <h2 id="s11b" class="t-heading">Caso Clínico: Janet</h2>
+    <div class="r2">
+      <div id="s11c" class="g-light" style="border-top:3px solid #276749;">
+        <span class="t-label" style="color:#276749;margin-bottom:5px;">El Caso</span>
+        <p style="font-size:.83rem;color:#2d3748;line-height:1.75;">Janet es una mujer de 32 años que fue violada en un estacionamiento atrás de un OXXO. Fue atacada por atrás; el agresor le apuntaba con una pistola durante el ataque, ocurrido de noche. No podía ver a su atacante, pero podía <strong>oler su perfume y su aliento alcohólico</strong>. Escuchaba <strong>sirenas de patrullas</strong> que pasaron cerca. Experimentó terror intenso, náuseas y vomitó durante el ataque.</p>
+      </div>
+      <div id="s11d" class="g-light" style="border-top:3px solid #2b6cb0;">
+        <span class="t-label" style="color:#2b6cb0;margin-bottom:6px;">Instrucción</span>
+        <p style="font-size:.82rem;color:#4a5568;margin-bottom:12px;">Antes de revelar la respuesta, intenta identificar: <strong style="color:#1a2f4a;">¿Cuáles son el EI, la RI, el EC y la RC en el caso de Janet?</strong></p>
+        <details class="dl">
+          <summary style="color:#276749;">Ver análisis clínico completo</summary>
+          <div class="dc">
+            <ul style="list-style:none;padding:0;">
+              <li style="padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:.82rem;color:#2d3748;"><strong style="color:#276749;">EI (Estímulo Incondicionado):</strong> La violación / ataque físico.</li>
+              <li style="padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:.82rem;color:#2d3748;"><strong style="color:#c53030;">RI (Respuesta Incondicionada):</strong> Terror intenso, mucho miedo, náuseas, vómito.</li>
+              <li style="padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:.82rem;color:#2d3748;"><strong style="color:#2b6cb0;">EC (Estímulo Condicionado):</strong> Olor a perfume/alcohol, sonido de sirenas, oscuridad/noche.</li>
+              <li style="padding:7px 0;font-size:.82rem;color:#2d3748;"><strong style="color:#6b46c1;">RC (Respuesta Condicionada):</strong> Ansiedad intensa, terror y náuseas al exponerse a cualquiera de esos estímulos en el futuro.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S12 — CONDICIONAMIENTO OPERANTE: SKINNER
+     ═══════════════════════════════════════════ -->
+<section class="slide bg12" id="s12" data-i="11">
+  <div class="inner" style="display:grid;grid-template-columns:1fr 1.25fr;gap:26px;align-items:start;">
+    <div id="s12a">
+      <span class="t-label">Módulo 4 — Mantenimiento</span>
+      <h2 class="t-heading">Condicionamiento<br>Operante</h2>
+      <p style="font-family:var(--serif);font-size:.88rem;color:rgba(255,255,255,.38);font-style:italic;margin-bottom:12px;">B.F. Skinner (1904–1990)</p>
+      <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=600&auto=format&fit=crop"
+           alt="Laboratorio de psicología" class="img-tile" style="height:140px;margin-bottom:12px;"
+           onerror="this.style.display='none'">
+      <div class="g">
+        <p style="font-size:.83rem;color:rgba(255,255,255,.82);">Skinner demostró que la conducta se mantiene o extingue según sus <strong style="color:white;">consecuencias ambientales</strong>. Si una acción genera algo favorable o elimina algo molesto, la conducta se fortalece.</p>
+      </div>
+    </div>
+    <div id="s12b">
+      <div class="g" style="margin-bottom:11px;background:rgba(246,200,66,.07);border-color:rgba(246,200,66,.25);">
+        <span class="t-label" style="color:var(--gold);">La Clave Clínica</span>
+        <p style="font-size:.83rem;color:rgba(255,255,255,.82);">En los trastornos de ansiedad, el <strong style="color:var(--gold);">Refuerzo Negativo</strong> es el verdadero motor que mantiene vivo el miedo a través del tiempo.</p>
+      </div>
+      <div class="g" style="font-size:.8rem;color:rgba(255,255,255,.7);">
+        <p style="margin-bottom:9px;"><strong style="color:white;">El ciclo del Refuerzo Negativo:</strong></p>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div style="background:rgba(255,255,255,.04);padding:8px 11px;border-radius:8px;border-left:2px solid var(--red);">
+            <strong style="color:var(--red);">1.</strong> Aparece la ansiedad (estímulo aversivo)
+          </div>
+          <div style="text-align:center;opacity:.4;">↓</div>
+          <div style="background:rgba(255,255,255,.04);padding:8px 11px;border-radius:8px;border-left:2px solid var(--amber);">
+            <strong style="color:var(--amber);">2.</strong> El paciente evita / huye / realiza conducta de seguridad
+          </div>
+          <div style="text-align:center;opacity:.4;">↓</div>
+          <div style="background:rgba(255,255,255,.04);padding:8px 11px;border-radius:8px;border-left:2px solid var(--green);">
+            <strong style="color:var(--green);">3.</strong> La ansiedad baja <em>inmediatamente</em> (alivio = refuerzo)
+          </div>
+          <div style="text-align:center;opacity:.4;">↓</div>
+          <div style="background:rgba(246,200,66,.1);padding:8px 11px;border-radius:8px;border-left:2px solid var(--gold);">
+            <strong style="color:var(--gold);">4.</strong> La evitación se hace más probable → el miedo <strong style="color:white;">nunca se extingue</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S13 — DIAGRAMA REFUERZO/CASTIGO
+     ═══════════════════════════════════════════ -->
+<section class="slide bg13" id="s13" data-i="12">
+  <div class="inner">
+    <span id="s13a" class="t-label" style="color:#718096;">Módulo 4 — Contingencias</span>
+    <h2 id="s13b" class="t-heading">Las 4 Contingencias del Comportamiento</h2>
+    <div id="s13c" class="rp-grid">
+      <div class="rp-cell rp-gp">
+        <h4>Refuerzo Positivo</h4>
+        <p style="color:rgba(255,255,255,.68);">Añadir algo agradable<br>después de una conducta</p>
+        <div style="margin-top:10px;padding:8px;background:rgba(111,207,151,.08);border-radius:8px;">
+          <p style="font-size:.76rem;color:rgba(255,255,255,.55);">Conducta <strong style="color:#6fcf97;">↑ aumenta</strong></p>
+          <p style="font-size:.72rem;color:rgba(255,255,255,.42);margin-top:4px;">Ej.: Jalar palanca → recibir dinero</p>
+        </div>
+      </div>
+      <div class="rp-cell rp-pp">
+        <h4>Castigo Positivo</h4>
+        <p style="color:rgba(255,255,255,.68);">Añadir algo desagradable<br>después de una conducta</p>
+        <div style="margin-top:10px;padding:8px;background:rgba(252,129,129,.08);border-radius:8px;">
+          <p style="font-size:.76rem;color:rgba(255,255,255,.55);">Conducta <strong style="color:#fc8181;">↓ disminuye</strong></p>
+          <p style="font-size:.72rem;color:rgba(255,255,255,.42);margin-top:4px;">Ej.: Tocar fuego → quemarse</p>
+        </div>
+      </div>
+      <div class="rp-cell rp-np">
+        <h4>Castigo Negativo</h4>
+        <p style="color:rgba(255,255,255,.68);">Retirar algo agradable<br>después de una conducta</p>
+        <div style="margin-top:10px;padding:8px;background:rgba(252,129,129,.08);border-radius:8px;">
+          <p style="font-size:.76rem;color:rgba(255,255,255,.55);">Conducta <strong style="color:#fc8181;">↓ disminuye</strong></p>
+          <p style="font-size:.72rem;color:rgba(255,255,255,.42);margin-top:4px;">Ej.: Mala conducta → quitar celular</p>
+        </div>
+      </div>
+      <div class="rp-cell rp-gn">
+        <h4>★ REFUERZO NEGATIVO<br><span style="font-size:.78rem;color:rgba(246,200,66,.8);">Motor de la Ansiedad</span></h4>
+        <p style="color:rgba(255,255,255,.8);">Eliminar algo desagradable<br>(quitar la ansiedad)</p>
+        <div style="margin-top:10px;padding:10px;background:rgba(246,200,66,.1);border-radius:8px;border:1px solid rgba(246,200,66,.3);">
+          <p style="font-size:.76rem;color:rgba(255,255,255,.75);">Conducta <strong style="color:var(--gold);">↑ se cronifica</strong></p>
+          <p style="font-size:.72rem;color:rgba(255,255,255,.55);margin-top:4px;">Ej.: Evitar situación → ansiedad baja → el miedo NUNCA desaparece</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S14 — CONDUCTAS DE SEGURIDAD + ABC
+     ═══════════════════════════════════════════ -->
+<section class="slide bg14" id="s14" data-i="13">
+  <div class="inner" style="display:grid;grid-template-columns:1fr 1.3fr;gap:26px;align-items:start;">
+    <div id="s14a">
+      <span class="t-label">Módulo 4 — Análisis funcional</span>
+      <h2 class="t-heading">Conductas de<br>Seguridad</h2>
+      <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=600&auto=format&fit=crop"
+           alt="Persona con conducta de seguridad" class="img-tile" style="height:160px;margin-bottom:12px;"
+           onerror="this.style.display='none'">
+      <div class="g" style="font-size:.8rem;color:rgba(255,255,255,.75);">
+        <p style="margin-bottom:8px;">Las <strong style="color:white;">conductas de seguridad</strong> son acciones que el paciente realiza para reducir la ansiedad sin confrontar directamente la situación temida:</p>
+        <ul style="padding-left:14px;">
+          <li>Llevar siempre agua "por si me desmayo"</li>
+          <li>Hablar bajito para no ser evaluado</li>
+          <li>Llamar repetidamente al médico</li>
+          <li>No alejarse de la puerta en reuniones</li>
+        </ul>
+        <div style="margin-top:10px;padding:9px;background:rgba(252,129,129,.1);border-radius:8px;border-left:2px solid var(--red);">
+          <p style="font-size:.76rem;"><strong style="color:var(--red);">El problema:</strong> Engañan al cerebro a corto plazo, pero impiden la extinción del miedo a largo plazo.</p>
+        </div>
+      </div>
+    </div>
+    <div id="s14b">
+      <div class="g" style="margin-bottom:12px;">
+        <p style="font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--amber);margin-bottom:9px;font-weight:500;">Análisis ABC</p>
+        <table class="tbl dk">
+          <thead><tr><th>A — Antecedente</th><th>B — Conducta</th><th>C — Consecuencia</th></tr></thead>
+          <tbody>
+            <tr><td>Ver slot machine</td><td>Jalar palanca</td><td style="color:var(--green);font-weight:500;">Ref. Positivo</td></tr>
+            <tr><td>Flashback del trauma</td><td>Tomar alcohol</td><td style="color:var(--amber);font-weight:500;">Ref. Negativo ★</td></tr>
+            <tr><td>Hablar en público</td><td>Hablar bajito</td><td style="color:var(--amber);font-weight:500;">Ref. Negativo ★</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="g" style="background:rgba(246,173,85,.07);border-color:rgba(246,173,85,.2);">
+        <p style="font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--amber);margin-bottom:9px;font-weight:500;">¿Por qué cronifica el trastorno?</p>
+        <ul style="list-style:none;padding:0;">
+          <li style="padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.79rem;color:rgba(255,255,255,.75);"><strong style="color:white;">Bloqueo de Extinción:</strong> Impide que el cerebro aprenda que el estímulo es inofensivo.</li>
+          <li style="padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.79rem;color:rgba(255,255,255,.75);"><strong style="color:white;">Falsa Atribución:</strong> "No me pasó nada SOLO porque hice X conducta".</li>
+          <li style="padding:5px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.79rem;color:rgba(255,255,255,.75);"><strong style="color:white;">Deterioro Funcional:</strong> La vida se estrecha para evitar el malestar.</li>
+          <li style="padding:5px 0;font-size:.79rem;color:rgba(255,255,255,.75);"><strong style="color:white;">Falta de tolerancia:</strong> Se impide aprender que el malestar disminuye naturalmente.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S15 — MODELO COGNITIVO: ECUACIÓN
+     ═══════════════════════════════════════════ -->
+<section class="slide bg15" id="s15" data-i="14" style="text-align:center;">
+  <div class="orb" style="width:400px;height:400px;background:var(--blue);right:-100px;top:-80px;opacity:.022;"></div>
+  <div class="inner">
+    <span id="s15a" class="t-label">Módulo 5 — Modelo cognitivo</span>
+    <h2 id="s15b" class="t-heading">El Modelo Cognitivo de la Ansiedad</h2>
+    <p id="s15c" style="color:rgba(255,255,255,.55);max-width:600px;margin:0 auto 20px;font-size:.88rem;">La ansiedad disfuncional surge cuando el sistema de procesamiento interpreta que el peligro es inminente y los recursos personales son inexistentes.</p>
+    <div id="s15d" class="eq-box" style="display:inline-block;">
+      <div class="eq-n">(Probabilidad de la Amenaza × Severidad Percibida)</div>
+      <div class="eq-d">Evaluación de Recursos Personales</div>
+      <div class="eq-r">= NIVEL DE ANSIEDAD</div>
+    </div>
+    <div id="s15e" class="r2" style="max-width:680px;margin:20px auto 0;gap:12px;">
+      <div class="g" style="text-align:left;">
+        <p style="font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:7px;font-weight:500;">Maximización de Amenaza</p>
+        <p style="font-size:.81rem;color:rgba(255,255,255,.7);">"Definitivamente me van a criticar. Será horrible. No podré soportarlo." → Numerador <strong style="color:var(--red);">sube</strong></p>
+      </div>
+      <div class="g" style="text-align:left;">
+        <p style="font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--blue);margin-bottom:7px;font-weight:500;">Minimización de Recursos</p>
+        <p style="font-size:.81rem;color:rgba(255,255,255,.7);">"Soy incapaz de manejar esto. No tengo herramientas. Me quedaré en blanco." → Denominador <strong style="color:var(--blue);">baja</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S16 — EL RADAR DE AMENAZAS
+     ═══════════════════════════════════════════ -->
+<section class="slide bg16" id="s16" data-i="15">
+  <div class="inner" style="display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center;">
+    <div id="s16a">
+      <img src="https://images.unsplash.com/photo-1534361960057-19f4434a337f?q=80&w=700&auto=format&fit=crop"
+           alt="Perro guardián en alerta" class="img-tile" style="height:220px;"
+           onerror="this.style.display='none'">
+    </div>
+    <div id="s16b">
+      <span class="t-label">Módulo 5 — Modo orientador</span>
+      <h2 class="t-heading">El Radar de<br>Amenazas</h2>
+      <div class="g" style="margin-bottom:12px;">
+        <p style="font-size:.84rem;color:rgba(255,255,255,.82);margin-bottom:10px;">Es un <strong style="color:white;">filtro preconsciente</strong> que actúa como un "perro guardián" mental. Monitorea el entorno constantemente buscando coincidencias con esquemas de peligro previamente aprendidos.</p>
+        <p style="font-size:.8rem;color:rgba(255,255,255,.65);">Es un sistema automático, paralelo y propenso a "falsas alarmas". El paciente no lo elige; simplemente <em>ocurre</em>.</p>
+      </div>
+      <div class="g" style="font-size:.8rem;color:rgba(255,255,255,.7);">
+        <div style="border-left:2.5px solid var(--amber);padding-left:11px;margin-bottom:9px;">
+          <strong style="color:var(--amber);">En Fobia Social:</strong> El radar escanea miradas, gestos, tonos de voz. Una ceja levantada es inmediatamente clasificada como "señal de rechazo".
+        </div>
+        <div style="border-left:2.5px solid var(--red);padding-left:11px;margin-bottom:9px;">
+          <strong style="color:var(--red);">En Trastorno de Pánico:</strong> El radar monitorea constantemente sensaciones corporales. Una ligera taquicardia es clasificada como "señal de ataque cardíaco inminente".
+        </div>
+        <div style="border-left:2.5px solid var(--blue);padding-left:11px;">
+          <strong style="color:var(--blue);">En TEPT:</strong> El radar busca similitudes sensoriales con el trauma (olores, sonidos, luz). Todo se convierte en un potencial "recordatorio del peligro".
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S17 — ESQUEMAS Y PREOCUPACIÓN
+     ═══════════════════════════════════════════ -->
+<section class="slide bg17" id="s17" data-i="16">
+  <div class="inner">
+    <span id="s17a" class="t-label">Módulo 5 — Estructura de respuesta</span>
+    <h2 id="s17b" class="t-heading">Esquemas del Modo de Alerta</h2>
+    <div class="r2" style="gap:18px;align-items:start;">
+      <div id="s17c">
+        <p style="color:rgba(255,255,255,.6);font-size:.83rem;margin-bottom:13px;">Cuando el radar detecta una amenaza, activa estos 5 esquemas simultáneamente como un "paquete" de respuesta integrado:</p>
+        <table class="tbl dk">
+          <thead><tr><th>Esquema</th><th>Descripción</th><th>Ejemplo — Pánico</th></tr></thead>
+          <tbody>
+            <tr><td><strong style="color:var(--red);">Cognitivo</strong></td><td>Pensamientos catastróficos.</td><td style="font-style:italic;color:rgba(255,255,255,.6);">"Voy a morir."</td></tr>
+            <tr><td><strong style="color:var(--amber);">Afectivo</strong></td><td>Emociones de alta intensidad.</td><td style="font-style:italic;color:rgba(255,255,255,.6);">Sentir pavor.</td></tr>
+            <tr><td><strong style="color:var(--blue);">Motivacional</strong></td><td>Urgencia de acción inmediata.</td><td style="font-style:italic;color:rgba(255,255,255,.6);">"Necesito escapar."</td></tr>
+            <tr><td><strong style="color:var(--green);">Fisiológico</strong></td><td>Activación del SNS.</td><td style="font-style:italic;color:rgba(255,255,255,.6);">Hiperventilación.</td></tr>
+            <tr><td><strong style="color:var(--violet);">Conductual</strong></td><td>Respuesta motora observable.</td><td style="font-style:italic;color:rgba(255,255,255,.6);">Huir del lugar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="s17d">
+        <div class="g" style="margin-bottom:12px;background:rgba(252,129,129,.06);border-color:rgba(252,129,129,.2);">
+          <p style="font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:8px;font-weight:500;">La Trampa de la Preocupación</p>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.78);margin-bottom:8px;">El paciente intenta "resolver" la ansiedad con pensamientos de <strong style="color:white;">"¿Y si...?"</strong>. Lejos de ayudar, esta <em>evaluación secundaria</em> mantiene el sistema de alerta encendido indefinidamente.</p>
+          <div style="background:rgba(255,255,255,.04);padding:9px 11px;border-radius:8px;font-size:.78rem;color:rgba(255,255,255,.58);">
+            "¿Y si me da un ataque de pánico?" → Escaneo corporal → Taquicardia detectada → "¡Lo sabía!" → Más ansiedad → Más escaneo → <strong style="color:var(--red);">Ciclo infinito</strong>
+          </div>
+        </div>
+        <div class="g" style="background:rgba(79,195,247,.05);border-color:rgba(79,195,247,.15);">
+          <p style="font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--blue);margin-bottom:8px;font-weight:500;">Objetivo Terapéutico</p>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.75);">Cambiar la evaluación de <strong style="color:white;">Maximización de la Amenaza</strong> por una evaluación constructiva y realista, entrenando al paciente a cuestionar sus predicciones catastróficas con evidencia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     S18 — MODELO DIÁTESIS-ESTRÉS (EXTENDIDA)
+     ═══════════════════════════════════════════ -->
+<section class="slide bg18" id="s18" data-i="17" style="min-height:100vh;align-items:flex-start;padding-top:80px;padding-bottom:80px;">
+  <div class="inner">
+    <span id="s18a" class="t-label">Módulo 6 — Modelo integrador</span>
+    <h2 id="s18b" class="t-heading">Modelo Diátesis-Estrés</h2>
+    <p id="s18c" style="color:rgba(255,255,255,.65);max-width:780px;margin-bottom:20px;">
+      El modelo más completo para entender por qué algunas personas desarrollan trastornos de ansiedad y otras no, ante las mismas circunstancias.
+    </p>
+
+    <!-- Analogy of the cup -->
+    <div id="s18d" class="g" style="margin-bottom:16px;background:rgba(79,195,247,.06);border-color:rgba(79,195,247,.18);">
+      <p style="font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--blue);margin-bottom:9px;font-weight:500;">La Analogía de la Taza</p>
+      <p style="font-size:.85rem;color:rgba(255,255,255,.78);line-height:1.75;">Imagina que cada persona nace con una <strong style="color:white;">"taza de ansiedad"</strong> de diferente tamaño. Algunas personas nacen con tazas pequeñas (alta vulnerabilidad biológica); otras con tazas enormes (baja vulnerabilidad). La vida va llenando esa taza con <em>estresores</em>: traumas, presiones laborales, conflictos relacionales, enfermedades. Cuando la taza se <strong style="color:var(--red);">desborda</strong>, emerge el trastorno. Pero el mismo volumen de "agua" desborda la taza pequeña, mientras que en la taza grande apenas se nota.</p>
+    </div>
+
+    <!-- Images row -->
+    <div id="s18e" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
+      <div>
+        <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?q=80&w=600&auto=format&fit=crop"
+             alt="ADN y genética" class="img-tile" style="height:120px;"
+             onerror="this.style.display='none'">
+        <p style="font-size:.7rem;color:rgba(255,255,255,.4);text-align:center;margin-top:5px;">Vulnerabilidad biológica</p>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=600&auto=format&fit=crop"
+             alt="Estrés laboral" class="img-tile" style="height:120px;"
+             onerror="this.style.display='none'">
+        <p style="font-size:.7rem;color:rgba(255,255,255,.4);text-align:center;margin-top:5px;">Factores de estrés</p>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1573496358773-8c5fc8b56e59?q=80&w=600&auto=format&fit=crop"
+             alt="Familia y trauma" class="img-tile" style="height:120px;"
+             onerror="this.style.display='none'">
+        <p style="font-size:.7rem;color:rgba(255,255,255,.4);text-align:center;margin-top:5px;">Contexto familiar/social</p>
+      </div>
+    </div>
+
+    <!-- Two columns of content -->
+    <div id="s18f" class="r2" style="gap:16px;align-items:start;">
+      <div>
+        <div class="g" style="margin-bottom:12px;background:rgba(99,179,237,.07);border-color:rgba(99,179,237,.2);">
+          <p style="font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--blue);margin-bottom:9px;font-weight:500;">Diátesis — Vulnerabilidad Interna</p>
+          <p style="font-size:.8rem;color:rgba(255,255,255,.72);margin-bottom:9px;">Es la predisposición preexistente que aumenta la susceptibilidad de un individuo. No determina el destino, pero sí la sensibilidad:</p>
+          <ul style="list-style:none;padding:0;">
+            <li style="font-size:.78rem;color:rgba(255,255,255,.68);padding:4px 0;border-bottom:1px solid rgba(99,179,237,.1);"><strong style="color:rgba(255,255,255,.85);">Genética:</strong> Polimorfismos en el transportador de serotonina (5-HTTLPR). Historia familiar de ansiedad.</li>
+            <li style="font-size:.78rem;color:rgba(255,255,255,.68);padding:4px 0;border-bottom:1px solid rgba(99,179,237,.1);"><strong style="color:rgba(255,255,255,.85);">Neurobiológica:</strong> Hiperreactividad de la amígdala, bajo umbral del eje HPA (hipotálamo-hipófisis-adrenal).</li>
+            <li style="font-size:.78rem;color:rgba(255,255,255,.68);padding:4px 0;border-bottom:1px solid rgba(99,179,237,.1);"><strong style="color:rgba(255,255,255,.85);">Temperamental:</strong> Inhibición conductual en la infancia, neuroticismo elevado.</li>
+            <li style="font-size:.78rem;color:rgba(255,255,255,.68);padding:4px 0;"><strong style="color:rgba(255,255,255,.85);">Apego:</strong> Estilos de apego inseguro, crianza sobreprotectora o crítica.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="g" style="margin-bottom:12px;background:rgba(252,129,129,.07);border-color:rgba(252,129,129,.2);">
+          <p style="font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:9px;font-weight:500;">Estrés — Factores Ambientales Detonantes</p>
+          <p style="font-size:.8rem;color:rgba(255,255,255,.72);margin-bottom:9px;">Son los eventos externos que "añaden agua a la taza". Su impacto depende de la vulnerabilidad preexistente:</p>
+          <ul style="list-style:none;padding:0;">
+            <li style="font-size:.78rem;color:rgba(255,255,255,.68);padding:4px 0;border-bottom:1px solid rgba(252,129,129,.1);"><strong style="color:rgba(255,255,255,.85);">Eventos traumáticos:</strong> Violencia, accidentes, pérdidas significativas.</li>
+            <li style="font-size:.78rem;color:rgba(255,255,255,.68);padding:4px 0;border-bottom:1px solid rgba(252,129,129,.1);"><strong style="color:rgba(255,255,255,.85);">Estrés crónico:</strong> Sobrecarga laboral prolongada, conflictos relacionales constantes.</li>
+            <li style="font-size:.78rem;color:rgba(255,255,255,.68);padding:4px 0;border-bottom:1px solid rgba(252,129,129,.1);"><strong style="color:rgba(255,255,255,.85);">Cambios vitales:</strong> Divorcio, desempleo, migración, enfermedad crónica.</li>
+            <li style="font-size:.78rem;color:rgba(255,255,255,.68);padding:4px 0;"><strong style="color:rgba(255,255,255,.85);">Micro-estresores:</strong> La acumulación de pequeñas frustraciones cotidianas durante años.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Equation + clinical examples -->
+    <div id="s18g" class="g" style="margin-top:14px;text-align:center;margin-bottom:16px;">
+      <p style="font-size:.7rem;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:12px;">Ecuación del Trastorno</p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <div style="background:rgba(99,179,237,.1);border-radius:10px;padding:10px 16px;font-size:.85rem;font-weight:500;color:#90cdf4;">Alta Vulnerabilidad</div>
+        <span style="font-size:1.4rem;opacity:.4;">+</span>
+        <div style="background:rgba(252,129,129,.1);border-radius:10px;padding:10px 16px;font-size:.85rem;font-weight:500;color:var(--red);">Evento Estresante</div>
+        <span style="font-size:1.4rem;opacity:.4;">=</span>
+        <div style="background:rgba(246,200,66,.12);border-radius:10px;padding:10px 16px;font-size:.85rem;font-weight:500;color:var(--gold);">Trastorno de Ansiedad</div>
+      </div>
+    </div>
+
+    <div id="s18h" class="g">
+      <p style="font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--amber);margin-bottom:10px;font-weight:500;">Ejemplos Clínicos</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+        <div style="background:rgba(255,255,255,.04);padding:11px;border-radius:9px;">
+          <p style="font-size:.76rem;color:rgba(255,255,255,.7);line-height:1.65;">▸ Alta inhibición temperamental (diátesis) + accidente vehicular severo (estrés) → <strong style="color:white;">TEPT</strong></p>
+        </div>
+        <div style="background:rgba(255,255,255,.04);padding:11px;border-radius:9px;">
+          <p style="font-size:.76rem;color:rgba(255,255,255,.7);line-height:1.65;">▸ Historial familiar de ansiedad (diátesis genética) + ruptura sentimental larga (estrés) → <strong style="color:white;">TAG</strong></p>
+        </div>
+        <div style="background:rgba(255,255,255,.04);padding:11px;border-radius:9px;">
+          <p style="font-size:.76rem;color:rgba(255,255,255,.7);line-height:1.65;">▸ Crianza sobreprotectora (diátesis) + bullying escolar sostenido (estrés) → <strong style="color:white;">Ansiedad Social</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Closing slide footer -->
+    <div id="s18i" style="text-align:center;margin-top:40px;padding-top:30px;border-top:1px solid rgba(255,255,255,.08);">
+      <p style="font-family:var(--serif);font-size:1.2rem;color:white;margin-bottom:4px;">Mtro. Cesar Alejandro Villanueva Durand</p>
+      <p style="font-size:.78rem;color:rgba(255,255,255,.35);">Protocolo de Abordaje Clínico · TCC · Trastornos de Ansiedad</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+     ═══════════════════════════════════════════ -->
+<script>
+  /* ── Setup ───────────────────────────────── */
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const N = slides.length;
+  let cur = 0;
+  const animated = new Set();
+
+  /* ── Progress bar ────────────────────────── */
+  const pb = document.getElementById('progress-bar');
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    pb.style.width = (docH > 0 ? (scrollTop / docH) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+
+  /* ── Nav Dots ────────────────────────────── */
+  const dotsEl = document.getElementById('dots');
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' on' : '');
+    d.title = 'Diapositiva ' + (i + 1);
+    d.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(d);
+  });
+
+  function updateUI(i) {
+    cur = i;
+    document.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('on', j === i));
+    document.getElementById('counter').textContent =
+      String(i + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+  }
+
+  function goTo(i) {
+    i = Math.max(0, Math.min(N - 1, i));
+    slides[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ── Intersection Observer ───────────────── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+        const i = parseInt(entry.target.dataset.i);
+        updateUI(i);
+        animateSlide(entry.target.id);
+      }
+    });
+  }, { threshold: 0.25 });
+  slides.forEach(s => io.observe(s));
+
+  /* ── Keyboard Navigation ─────────────────── */
+  document.addEventListener('keydown', e => {
+    if (['ArrowDown', 'PageDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); goTo(cur + 1); }
+    if (['ArrowUp', 'PageUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); goTo(cur - 1); }
+  });
+
+  /* ── Disorder Card Toggle ────────────────── */
+  document.querySelectorAll('.dc-card').forEach(card => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('open');
+    });
+  });
+
+  /* ── GSAP Animations ─────────────────────── */
+  function anim(id) {
+    if (animated.has(id)) return;
+    animated.add(id);
+    const t = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.62 } });
+
+    switch (id) {
+      case 's1':
+        t.from('#s1a', { opacity:0, y:18 })
+         .from('#s1b', { opacity:0, y:32, duration:.85 }, '-=.25')
+         .from('#s1c', { opacity:0, y:22, duration:.7 }, '-=.35');
+        break;
+      case 's2':
+        t.from('#s2a > *', { opacity:0, x:-26, stagger:.14 })
+         .from('#s2b > *', { opacity:0, y:18, stagger:.1 }, '-=.48');
+        break;
+      case 's3':
+        t.from('#s3a', { opacity:0, y:-12 })
+         .from('#s3b', { opacity:0, y:-20 }, '-=.28')
+         .from('#s3c > *', { opacity:0, y:26, scale:.97, stagger:.08, ease:'back.out(1.4)', duration:.55 }, '-=.28');
+        break;
+      case 's4':
+        t.from('#s4a', { scaleX:0, duration:.45, transformOrigin:'center' })
+         .from('#s4b', { opacity:0, y:20, duration:.9 }, '-=.1')
+         .from('#s4c', { opacity:0, y:14 }, '-=.4')
+         .from('#s4d', { scaleX:0, duration:.45, transformOrigin:'center' }, '-=.2');
+        break;
+      case 's5':
+        t.from('#s5a', { opacity:0, x:-40, duration:.8 })
+         .from('#s5b > *', { opacity:0, x:28, stagger:.13 }, '-=.52');
+        break;
+      case 's6':
+        t.from('#s6a > *', { opacity:0, x:-28, stagger:.13 })
+         .from('#s6b', { opacity:0, x:40, duration:.8 }, '-=.52');
+        break;
+      case 's7':
+        t.from('#s7a', { opacity:0, x:-42, duration:.82 })
+         .from('#s7b > *', { opacity:0, x:30, stagger:.13 }, '-=.52');
+        break;
+      case 's8':
+        t.from('#s8a > *', { opacity:0, x:-26, stagger:.14 })
+         .from('#s8b > *', { opacity:0, x:28, stagger:.12 }, '-=.5');
+        break;
+      case 's9':
+        t.from('#s9a', { opacity:0, y:-12 })
+         .from('#s9b', { opacity:0, y:-20 }, '-=.28')
+         .from('#s9c', { opacity:0, y:10 }, '-=.32')
+         .from('#s9d > *', { opacity:0, y:18, stagger:.1 }, '-=.28');
+        break;
+      case 's10':
+        t.from('#s10a > *', { opacity:0, x:-26, stagger:.13 })
+         .from('#s10b > *', { opacity:0, x:26, stagger:.12 }, '-=.5');
+        break;
+      case 's11':
+        t.from('#s11a', { opacity:0, y:-12 })
+         .from('#s11b', { opacity:0, y:-20 }, '-=.28')
+         .from('#s11c', { opacity:0, x:-32, duration:.72 }, '-=.28')
+         .from('#s11d', { opacity:0, x:32, duration:.72 }, '-=.52');
+        break;
+      case 's12':
+        t.from('#s12a > *', { opacity:0, x:-26, stagger:.14 })
+         .from('#s12b > *', { opacity:0, x:26, stagger:.12 }, '-=.5');
+        break;
+      case 's13':
+        t.from('#s13a', { opacity:0, y:-12 })
+         .from('#s13b', { opacity:0, y:-20 }, '-=.28')
+         .from('#s13c > *', { opacity:0, scale:.9, stagger:.12, ease:'back.out(1.5)', duration:.55 }, '-=.28');
+        break;
+      case 's14':
+        t.from('#s14a > *', { opacity:0, x:-26, stagger:.14 })
+         .from('#s14b > *', { opacity:0, x:26, stagger:.12 }, '-=.5');
+        break;
+      case 's15':
+        t.from('#s15a', { opacity:0, y:-12 })
+         .from('#s15b', { opacity:0, y:-20 }, '-=.28')
+         .from('#s15c', { opacity:0, y:12 }, '-=.32')
+         .from('#s15d', { opacity:0, scale:.94, ease:'back.out(1.4)', duration:.75 }, '-=.28')
+         .from('#s15e > *', { opacity:0, y:16, stagger:.12 }, '-=.3');
+        break;
+      case 's16':
+        t.from('#s16a', { opacity:0, x:-40, duration:.82 })
+         .from('#s16b > *', { opacity:0, x:28, stagger:.13 }, '-=.52');
+        break;
+      case 's17':
+        t.from('#s17a', { opacity:0, y:-12 })
+         .from('#s17b', { opacity:0, y:-20 }, '-=.28')
+         .from('#s17c', { opacity:0, x:-28, duration:.72 }, '-=.28')
+         .from('#s17d > *', { opacity:0, x:28, stagger:.13 }, '-=.52');
+        break;
+      case 's18':
+        t.from('#s18a', { opacity:0, y:-12 })
+         .from('#s18b', { opacity:0, y:-22, duration:.82 }, '-=.28')
+         .from('#s18c', { opacity:0, y:12 }, '-=.38')
+         .from('#s18d', { opacity:0, y:20 }, '-=.3')
+         .from('#s18e > *', { opacity:0, y:20, scale:.96, stagger:.1 }, '-=.28')
+         .from('#s18f > *', { opacity:0, x:-20, stagger:.15 }, '-=.3')
+         .from('#s18g', { opacity:0, y:16 }, '-=.25')
+         .from('#s18h', { opacity:0, y:14 }, '-=.2')
+         .from('#s18i', { opacity:0, y:12 }, '-=.2');
+        break;
+    }
+  }
+
+  function animateSlide(id) { anim(id); }
+
+  setTimeout(() => animateSlide('s1'), 180);
+</script>
+</body>
+</html>
